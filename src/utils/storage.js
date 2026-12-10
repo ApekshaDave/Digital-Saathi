@@ -30,6 +30,7 @@ export function getCurrentSession() {
 export function clearCurrentSession() {
   try {
     localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(USERS_KEY);
   } catch {
     // ignore
   }
@@ -42,7 +43,6 @@ export function findUserByEmail(email) {
 }
 
 export function registerAndLoginGoogleUser(profile) {
-  const users = getRegisteredUsers();
   const normalizedEmail = profile.email.trim().toLowerCase();
 
   const userRecord = {
@@ -57,14 +57,6 @@ export function registerAndLoginGoogleUser(profile) {
     createdAt: new Date().toISOString(),
   };
 
-  const existingIndex = users.findIndex((u) => u.contactKey === normalizedEmail);
-  if (existingIndex >= 0) {
-    users[existingIndex] = { ...users[existingIndex], ...userRecord };
-  } else {
-    users.push(userRecord);
-  }
-
-  writeJson(USERS_KEY, users);
   writeJson(SESSION_KEY, userRecord);
   return userRecord;
 }

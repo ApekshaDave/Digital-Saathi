@@ -90,7 +90,7 @@ export default function HeroSection({
             {!currentUser && (
               <Link
                 to="/login"
-                className="h-[48px] sm:h-[52px] px-6 rounded-xl bg-white/95 hover:bg-white text-[#143D29] border-2 border-[#143D29] font-semibold text-[15px] sm:text-base inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
+                className="h-[48px] sm:h-[52px] px-6 rounded-xl bg-white/95 hover:bg-white text-[#143D29] font-semibold text-[15px] sm:text-base inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
               >
                 <UserPlus className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                 <span>{copy.nav.joinUs}</span>

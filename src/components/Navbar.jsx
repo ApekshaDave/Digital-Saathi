@@ -12,6 +12,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { DigitalSaathiLogo, TopicIcon } from './Icons';
+import UserAvatar from './UserAvatar';
 import { GUIDES } from '../data/content';
 import { searchGuides } from '../utils/searchGuides';
 
@@ -276,20 +277,23 @@ export default function Navbar({
                 aria-label={`Account menu for ${currentUser.name}`}
                 aria-expanded={userMenuOpen}
                 title={currentUser.name}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#143D29] hover:bg-[#0F3120] text-white font-bold text-sm sm:text-base flex items-center justify-center shadow-xs ring-2 ring-[#DCE5D4] cursor-pointer transition-transform active:scale-95"
+                className="rounded-full shadow-xs ring-2 ring-[#DCE5D4] hover:ring-[#143D29] cursor-pointer transition-transform active:scale-95 flex items-center justify-center"
               >
-                {currentUser.name.trim().charAt(0).toUpperCase()}
+                <UserAvatar user={currentUser} className="w-9 h-9 sm:w-10 sm:h-10" />
               </button>
 
               {userMenuOpen && (
                 <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-[#E4E1D6] p-3.5 z-50 space-y-3">
                   {/* User Greeting */}
-                  <div className="pb-2.5 border-b border-[#EFECE4]">
-                    <div className="text-sm font-bold text-[#143D29] truncate">
-                      Namaste, {currentUser.name}
-                    </div>
-                    <div className="text-xs text-[#5A6C61]">
-                      {currentUser.ageGroup} • {currentUser.phoneType}
+                  <div className="pb-2.5 border-b border-[#EFECE4] flex items-center gap-3">
+                    <UserAvatar user={currentUser} className="w-10 h-10" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[#143D29] truncate">
+                        Namaste, {currentUser.name}
+                      </div>
+                      <div className="text-xs text-[#5A6C61] truncate">
+                        {currentUser.ageGroup} • {currentUser.phoneType}
+                      </div>
                     </div>
                   </div>
 

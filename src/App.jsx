@@ -273,6 +273,7 @@ export default function App() {
 
   function handleSignOut() {
     clearCurrentSession();
+    window.google?.accounts?.id?.disableAutoSelect?.();
     setCurrentUser(null);
   }
 

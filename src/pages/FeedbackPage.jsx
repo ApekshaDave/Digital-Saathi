@@ -5,8 +5,8 @@ import {
   MessageSquareHeart,
   CheckCircle2,
   Send,
-  User,
 } from 'lucide-react';
+import UserAvatar from '../components/UserAvatar';
 import { addFeedbackEntry } from '../utils/storage';
 
 export default function FeedbackPage({ copy, currentUser }) {
@@ -64,9 +64,7 @@ export default function FeedbackPage({ copy, currentUser }) {
         {currentUser && (
           <div className="rounded-2xl bg-[#FAF9F5] border border-[#E7E4DA] p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#143D29] text-white font-bold flex items-center justify-center shrink-0">
-                <User className="w-5 h-5" />
-              </div>
+              <UserAvatar user={currentUser} className="w-11 h-11" textClassName="text-base" />
               <div>
                 <div className="text-xs font-semibold text-[#5A6C61]">
                   {pageCopy.yourDetailsLabel}

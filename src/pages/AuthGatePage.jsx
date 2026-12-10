@@ -1,12 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { DigitalSaathiLogo } from '../components/Icons';
-import {
-  getRegisteredUsers,
-  findUserByEmail,
-  registerAndLoginGoogleUser,
-  loginSavedGoogleUser,
-} from '../utils/storage';
+import { registerAndLoginGoogleUser } from '../utils/storage';
 
 function GoogleGIcon() {
   return (
@@ -65,7 +60,6 @@ export default function AuthGatePage({
   const [phoneType, setPhoneType] = useState('');
   const [error, setError] = useState('');
 
-  const savedAccounts = getRegisteredUsers().filter((u) => u.provider === 'google');
   const auth = copy.authGate;
 
   // Load real Google Identity Services button if VITE_GOOGLE_CLIENT_ID is configured
@@ -108,15 +102,10 @@ export default function AuthGatePage({
   }, [googleClientId, step]);
 
   function handleGoogleIdentity(account) {
-    const existing = findUserByEmail(account.email);
-    if (existing && existing.gender && existing.ageGroup && existing.phoneType) {
-      const loggedIn = loginSavedGoogleUser(account.email);
-      if (loggedIn) {
-        onAuthorized(loggedIn);
-        return;
-      }
-    }
     setGoogleAccount(account);
+    setGender('');
+    setAgeGroup('');
+    setPhoneType('');
     setError('');
     setStep('details');
   }
@@ -285,47 +274,6 @@ export default function AuthGatePage({
                     </p>
                   </div>
                 </div>
-
-                {savedAccounts.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="text-xs font-bold text-[#5A6C61]">
-                      {auth.savedAccountsLabel}
-                    </div>
-                    <div className="space-y-2">
-                      {savedAccounts.map((acc) => (
-                        <button
-                          key={acc.contactKey}
-                          type="button"
-                          onClick={() =>
-                            handleGoogleIdentity({
-                              name: acc.name,
-                              email: acc.contact,
-                            })
-                          }
-                          className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF9F5] hover:bg-[#EEF3EA] border border-[#DCD9CE] text-left cursor-pointer"
-                        >
-                          <div className="flex items-center gap-3">
-                            <span className="w-9 h-9 rounded-full bg-[#143D29] text-white font-bold text-sm flex items-center justify-center shrink-0">
-                              {acc.name.charAt(0).toUpperCase()}
-                            </span>
-                            <div>
-                              <div className="text-sm font-bold text-[#143D29]">
-                                {acc.name}
-                              </div>
-                              <div className="text-xs text-[#55675C]">
-                                {acc.contact}
-                              </div>
-                            </div>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-[#143D29]" />
-                        </button>
-                      ))}
-                    </div>
-                    <div className="text-xs font-bold text-[#5A6C61] pt-2">
-                      {auth.orNewGoogle}
-                    </div>
-                  </div>
-                )}
 
                 <form onSubmit={handleGoogleSheetSubmit} className="space-y-4">
                   <div>
