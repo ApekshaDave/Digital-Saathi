@@ -9,6 +9,7 @@ import {
 import familyHelpImg from '../assets/family-help.jpg';
 import { TopicIcon } from '../components/Icons';
 import { TOPICS } from '../data/content';
+import { pickLang } from '../utils/i18n';
 
 export default function FamilyPage({ lang, copy }) {
   const f = copy.familyPage;
@@ -127,10 +128,10 @@ export default function FamilyPage({ lang, copy }) {
               <TopicIcon name={topic.iconName} />
               <div className="min-w-0">
                 <div className="font-bold text-[16px] text-[#143D29] group-hover:text-[#0F3120] truncate">
-                  {topic[lang].title}
+                  {pickLang(topic, lang).title}
                 </div>
                 <div className="text-[13.5px] text-[#55675C] truncate">
-                  {topic[lang].subtitle}
+                  {pickLang(topic, lang).subtitle}
                 </div>
               </div>
             </Link>

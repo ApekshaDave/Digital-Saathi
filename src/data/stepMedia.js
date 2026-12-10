@@ -1,4 +1,5 @@
 import phoneAppsHome from '../assets/wa-screenshots/phone-apps-home.jpg';
+import { getLanguageMeta } from '../utils/i18n';
 import waChatsHome from '../assets/wa-screenshots/wa-chats-home.jpg';
 import waThreeDotsMenu from '../assets/wa-screenshots/wa-three-dots-menu.jpg';
 import waSettingsProfile from '../assets/wa-screenshots/wa-settings-profile.jpg';
@@ -1602,18 +1603,23 @@ function deriveHeading(stepText, index, lang) {
   if (colonIdx > 3 && colonIdx < 32) {
     return stepText.slice(0, colonIdx).trim();
   }
-  return lang === 'hinglish' ? `Step ${index + 1}` : `Step ${index + 1}`;
+  const stepWord = getLanguageMeta(lang).stepWord || 'Step';
+  return `${stepWord} ${index + 1}`;
 }
 
 export function getStepMedia(guideId, stepIndex, stepText, lang) {
+  const fallbackKey = lang === 'hi' || lang === 'mr' ? 'hinglish' : 'en';
   const entries = STEP_MEDIA_MAP[guideId];
   if (entries && entries[stepIndex]) {
     const entry = entries[stepIndex];
     return {
-      heading: entry.heading?.[lang] || deriveHeading(stepText, stepIndex, lang),
+      heading:
+        entry.heading?.[lang] ||
+        entry.heading?.[fallbackKey] ||
+        deriveHeading(stepText, stepIndex, lang),
       imagePath: entry.imagePath || null,
       imageAlt: entry.alt || null,
-      note: entry.note?.[lang] || null,
+      note: entry.note?.[lang] || entry.note?.[fallbackKey] || null,
     };
   }
 

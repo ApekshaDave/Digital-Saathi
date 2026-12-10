@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { TopicIcon } from '../components/Icons';
 import { TOPICS, GUIDES } from '../data/content';
 import { searchGuides } from '../utils/searchGuides';
+import { pickLang } from '../utils/i18n';
 
 const ALLOWED_TOPIC_IDS = ['whatsapp', 'social-media', 'tv-ott', 'mobile-settings'];
 
@@ -111,7 +112,7 @@ export default function CommonProblemsPage({ lang, copy }) {
                 : 'bg-white text-[#314438] border-[#DCD9CE] hover:border-[#143D29]'
             }`}
           >
-            {topic[lang].title}
+            {pickLang(topic, lang).title}
           </button>
         ))}
       </div>
@@ -131,13 +132,13 @@ export default function CommonProblemsPage({ lang, copy }) {
                   {topic && <TopicIcon name={topic.iconName} />}
                   <div>
                     <div className="text-xs font-semibold text-[#2E5D44] mb-1">
-                      {topic ? topic[lang].title : ''} • {guide.duration}
+                      {topic ? pickLang(topic, lang).title : ''} • {guide.duration}
                     </div>
                     <h2 className="font-bold text-[17px] text-[#143D29] group-hover:underline leading-snug">
-                      {guide[lang].question}
+                      {pickLang(guide, lang).question}
                     </h2>
                     <p className="text-sm text-[#586A5F] mt-1">
-                      {guide[lang].summary}
+                      {pickLang(guide, lang).summary}
                     </p>
                   </div>
                 </div>

@@ -48,7 +48,7 @@ const SYNONYM_LOOKUP = (() => {
 function normalizeText(str) {
   return String(str || '')
     .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -84,13 +84,17 @@ function editDistance(a, b) {
   return dp[al][bl];
 }
 
+const SEARCHABLE_LANG_KEYS = ['hinglish', 'en', 'hi', 'gu', 'ta', 'te', 'mr'];
+
 function getGuideIndex(guide) {
-  const titleText = normalizeText(
-    `${guide.hinglish.question} ${guide.en.question}`
-  );
-  const summaryText = normalizeText(
-    `${guide.hinglish.summary} ${guide.en.summary}`
-  );
+  const titleParts = [];
+  const summaryParts = [];
+  for (const key of SEARCHABLE_LANG_KEYS) {
+    if (guide[key]?.question) titleParts.push(guide[key].question);
+    if (guide[key]?.summary) summaryParts.push(guide[key].summary);
+  }
+  const titleText = normalizeText(titleParts.join(' '));
+  const summaryText = normalizeText(summaryParts.join(' '));
   const keywordText = normalizeText(
     `${guide.keywords.join(' ')} ${guide.categoryId || ''} ${guide.topicId || ''}`
   );

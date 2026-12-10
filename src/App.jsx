@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation, useNavigate, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import FeedbackSection from './components/FeedbackSection';
+import SeoManager from './components/SeoManager';
 import HomePage from './pages/HomePage';
 import TopicsPage from './pages/TopicsPage';
 import TopicDetailPage from './pages/TopicDetailPage';
@@ -100,6 +101,7 @@ function AppShell({ lang, setLang, copy, currentUser, onAuthorized, onSignOut })
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5EE] text-[#162E22]">
       <ScrollToTop />
+      <SeoManager lang={lang} copy={copy} />
       <Navbar
         lang={lang}
         setLang={setLang}
@@ -269,7 +271,7 @@ function AppShell({ lang, setLang, copy, currentUser, onAuthorized, onSignOut })
 export default function App() {
   const [lang, setLang] = useState('hinglish');
   const [currentUser, setCurrentUser] = useState(() => getCurrentSession());
-  const copy = UI_COPY[lang];
+  const copy = UI_COPY[lang] || UI_COPY.hinglish;
 
   function handleSignOut() {
     clearCurrentSession();

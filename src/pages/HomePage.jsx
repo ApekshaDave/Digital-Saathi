@@ -4,6 +4,7 @@ import { ArrowRight, Users, LayoutGrid } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import { TopicIcon, PhoneThumbnail } from '../components/Icons';
 import { TOPICS, GUIDES } from '../data/content';
+import { pickLang } from '../utils/i18n';
 
 export default function HomePage({ lang, copy, currentUser, onGoToSearch }) {
   const featuredGuides = useMemo(() => GUIDES.filter((g) => g.featured), []);
@@ -86,10 +87,10 @@ export default function HomePage({ lang, copy, currentUser, onGoToSearch }) {
                 <TopicIcon name={topic.iconName} />
                 <div className="min-w-0">
                   <div className="font-bold text-[16px] text-[#143D29] group-hover:text-[#0F3120] truncate">
-                    {topic[lang].title}
+                    {pickLang(topic, lang).title}
                   </div>
                   <div className="text-[13.5px] text-[#55675C] truncate">
-                    {topic[lang].subtitle}
+                    {pickLang(topic, lang).subtitle}
                   </div>
                 </div>
               </Link>
@@ -116,7 +117,7 @@ export default function HomePage({ lang, copy, currentUser, onGoToSearch }) {
                 <PhoneThumbnail type={guide.thumbnailType} />
                 <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
                   <div className="font-bold text-[15px] text-[#143D29] leading-snug">
-                    {guide[lang].question}
+                    {pickLang(guide, lang).question}
                   </div>
                   <div className="flex justify-end">
                     <ArrowRight className="w-4 h-4 text-[#344A3D] transition-transform group-hover:translate-x-0.5" />

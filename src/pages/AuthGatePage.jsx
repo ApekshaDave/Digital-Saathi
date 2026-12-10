@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { DigitalSaathiLogo } from '../components/Icons';
+import LanguageMenu from '../components/LanguageMenu';
 import { registerAndLoginGoogleUser } from '../utils/storage';
 
 function GoogleGIcon() {
@@ -162,34 +163,7 @@ export default function AuthGatePage({
             </div>
           </div>
 
-          <div
-            className="inline-flex items-center bg-white border border-[#DCD9CE] rounded-full p-0.5 shadow-2xs"
-            role="group"
-            aria-label="Language switcher"
-          >
-            <button
-              type="button"
-              onClick={() => setLang('hinglish')}
-              className={`px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                lang === 'hinglish'
-                  ? 'bg-[#143D29] text-white'
-                  : 'text-[#314438] hover:text-[#143D29]'
-              }`}
-            >
-              Hinglish
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              className={`px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-[#143D29] text-white'
-                  : 'text-[#314438] hover:text-[#143D29]'
-              }`}
-            >
-              English
-            </button>
-          </div>
+          <LanguageMenu lang={lang} setLang={setLang} />
         </div>
       </header>
 

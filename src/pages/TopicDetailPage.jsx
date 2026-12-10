@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, PlayCircle, Search, X } from 'lucide-react';
 import { TopicIcon } from '../components/Icons';
 import { TOPICS, GUIDES, WHATSAPP_CATEGORIES } from '../data/content';
 import { searchGuides } from '../utils/searchGuides';
+import { pickLang } from '../utils/i18n';
 
 export default function TopicDetailPage({ lang, copy }) {
   const { topicId } = useParams();
@@ -56,7 +57,7 @@ export default function TopicDetailPage({ lang, copy }) {
           {copy.nav.topics}
         </Link>
         <span>/</span>
-        <span className="font-semibold text-[#143D29]">{topic[lang].title}</span>
+        <span className="font-semibold text-[#143D29]">{pickLang(topic, lang).title}</span>
       </nav>
 
       {/* Topic Header Banner */}
@@ -65,10 +66,10 @@ export default function TopicDetailPage({ lang, copy }) {
           <TopicIcon name={topic.iconName} />
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#143D29]">
-              {topic[lang].title}
+              {pickLang(topic, lang).title}
             </h1>
             <p className="text-[15.5px] text-[#3E5346] mt-1 font-medium">
-              {topic[lang].subtitle}
+              {pickLang(topic, lang).subtitle}
               {isWhatsApp && ` • ${WHATSAPP_CATEGORIES.length} ${copy.pages.categoriesLabel}`}
             </p>
           </div>
@@ -131,7 +132,7 @@ export default function TopicDetailPage({ lang, copy }) {
                       : 'bg-white text-[#314438] border-[#DCD9CE] hover:border-[#143D29]'
                   }`}
                 >
-                  {cat[lang].title}
+                  {pickLang(cat, lang).title}
                 </button>
               ))}
             </div>
@@ -153,10 +154,10 @@ export default function TopicDetailPage({ lang, copy }) {
                   <div className="px-5 sm:px-7 py-4 sm:py-5 bg-[#F6F8F3] border-b border-[#E5E8DE] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <h2 className="text-lg sm:text-xl font-bold text-[#143D29]">
-                        {cat[lang].title}
+                        {pickLang(cat, lang).title}
                       </h2>
                       <p className="text-sm text-[#4F6257] mt-0.5">
-                        {cat[lang].desc}
+                        {pickLang(cat, lang).desc}
                       </p>
                     </div>
                     <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-[#DCE2D2] text-[#284326] self-start sm:self-center shrink-0">
@@ -173,10 +174,10 @@ export default function TopicDetailPage({ lang, copy }) {
                       >
                         <div className="min-w-0">
                           <h3 className="font-bold text-[15.5px] sm:text-[16.5px] text-[#143D29] group-hover:underline leading-snug">
-                            {guide[lang].question}
+                            {pickLang(guide, lang).question}
                           </h3>
                           <p className="text-sm text-[#586A5F] mt-0.5 line-clamp-2">
-                            {guide[lang].summary}
+                            {pickLang(guide, lang).summary}
                           </p>
                         </div>
                         <span className="w-9 h-9 rounded-full bg-[#EEF3EA] group-hover:bg-[#143D29] text-[#143D29] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
@@ -210,14 +211,14 @@ export default function TopicDetailPage({ lang, copy }) {
                   <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E5D44] bg-[#EEF3EA] px-3 py-1 rounded-full">
                     <PlayCircle className="w-3.5 h-3.5" />
                     <span>
-                      {guide.duration} • {guide[lang].steps.length} steps
+                      {guide.duration} • {pickLang(guide, lang).steps.length} steps
                     </span>
                   </div>
                   <h2 className="text-xl font-bold text-[#143D29] group-hover:underline">
-                    {guide[lang].question}
+                    {pickLang(guide, lang).question}
                   </h2>
                   <p className="text-[15px] text-[#55675C]">
-                    {guide[lang].summary}
+                    {pickLang(guide, lang).summary}
                   </p>
                 </div>
                 <span className="w-10 h-10 rounded-full bg-[#EEF3EA] group-hover:bg-[#143D29] text-[#143D29] group-hover:text-white flex items-center justify-center shrink-0 transition-colors mt-1">

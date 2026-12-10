@@ -14,6 +14,7 @@ import { TopicIcon } from '../components/Icons';
 import GuideStep from '../components/GuideStep';
 import { getStepMedia } from '../data/stepMedia';
 import { TOPICS, GUIDES, WHATSAPP_CATEGORIES } from '../data/content';
+import { pickLang, getLanguageMeta } from '../utils/i18n';
 
 export default function GuideDetailPage({ lang, copy }) {
   const { guideId } = useParams();
@@ -32,7 +33,7 @@ export default function GuideDetailPage({ lang, copy }) {
         window.speechSynthesis.cancel();
       }
     };
-  }, [guideId]);
+  }, [guideId, lang]);
 
   if (!guide) {
     return (
@@ -55,8 +56,9 @@ export default function GuideDetailPage({ lang, copy }) {
   const category = guide.categoryId
     ? WHATSAPP_CATEGORIES.find((c) => c.id === guide.categoryId)
     : null;
-  const showAudioOption = guide.topicId !== 'whatsapp';
-  const guideData = guide[lang];
+  const showAudioOption = guide.topicId === 'whatsapp';
+  const guideData = pickLang(guide, lang);
+  const langMeta = getLanguageMeta(lang);
   const relatedGuides = GUIDES.filter((g) => {
     if (g.id === guide.id) return false;
     if (guide.categoryId) return g.categoryId === guide.categoryId;
@@ -73,12 +75,19 @@ export default function GuideDetailPage({ lang, copy }) {
     }
 
     window.speechSynthesis.cancel();
-    const fullText = `${guideData.question}. ${guideData.steps
-      .map((s, idx) => `Step ${idx + 1}: ${s}`)
-      .join('. ')}. ${guideData.tip}`;
+    const cleanSpeech = (text) =>
+      String(text || '')
+        .replace(/[➤✓⋮⚙❤📱🔒]/g, ' ')
+        .replace(/>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const fullText = `${cleanSpeech(guideData.question)}. ${guideData.steps
+      .map((s, idx) => `${langMeta.stepWord} ${idx + 1}: ${cleanSpeech(s)}`)
+      .join('. ')}. ${cleanSpeech(guideData.tip)}`;
 
     const utterance = new SpeechSynthesisUtterance(fullText);
-    utterance.lang = lang === 'hinglish' ? 'hi-IN' : 'en-IN';
+    utterance.lang = langMeta.speechLang;
     utterance.rate = 0.92;
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
@@ -114,7 +123,7 @@ export default function GuideDetailPage({ lang, copy }) {
         {topic && (
           <>
             <Link to={`/topics/${topic.id}`} className="hover:text-[#143D29] font-medium">
-              {topic[lang].title}
+              {pickLang(topic, lang).title}
             </Link>
             <span>/</span>
           </>
@@ -122,7 +131,7 @@ export default function GuideDetailPage({ lang, copy }) {
         {category && (
           <>
             <span className="font-medium text-[#4A5E53]">
-              {category[lang].title}
+              {pickLang(category, lang).title}
             </span>
             <span>/</span>
           </>
@@ -264,9 +273,9 @@ export default function GuideDetailPage({ lang, copy }) {
               >
                 <div>
                   <div className="font-bold text-[#143D29] group-hover:underline">
-                    {rel[lang].question}
+                    {pickLang(rel, lang).question}
                   </div>
-                  <div className="text-sm text-[#586A5F]">{rel[lang].summary}</div>
+                  <div className="text-sm text-[#586A5F]">{pickLang(rel, lang).summary}</div>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[#143D29] shrink-0" />
               </Link>

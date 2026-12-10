@@ -1,6 +1,18 @@
-import { WHATSAPP_CATEGORIES, WHATSAPP_GUIDES } from './whatsappIssues';
+import {
+  WHATSAPP_CATEGORIES as BASE_WHATSAPP_CATEGORIES,
+  WHATSAPP_GUIDES,
+} from './whatsappIssues';
+import {
+  REGIONAL_UI_COPY,
+  REGIONAL_TOPICS,
+  REGIONAL_CATEGORIES,
+  REGIONAL_GUIDES,
+} from './regionalTranslations';
 
-export { WHATSAPP_CATEGORIES };
+export const WHATSAPP_CATEGORIES = BASE_WHATSAPP_CATEGORIES.map((cat) => ({
+  ...cat,
+  ...(REGIONAL_CATEGORIES[cat.id] || {}),
+}));
 
 export const UI_COPY = {
   hinglish: {
@@ -635,9 +647,10 @@ export const UI_COPY = {
       categoriesLabel: 'categories',
     },
   },
+  ...REGIONAL_UI_COPY,
 };
 
-export const TOPICS = [
+const BASE_TOPICS = [
   {
     id: 'whatsapp',
     iconName: 'whatsapp',
@@ -736,7 +749,12 @@ export const TOPICS = [
   },
 ];
 
-export const GUIDES = [
+export const TOPICS = BASE_TOPICS.map((topic) => ({
+  ...topic,
+  ...(REGIONAL_TOPICS[topic.id] || {}),
+}));
+
+const BASE_GUIDES = [
   {
     id: 'whatsapp-photo',
     topicId: 'whatsapp',
@@ -979,3 +997,8 @@ export const GUIDES = [
   },
   ...WHATSAPP_GUIDES,
 ];
+
+export const GUIDES = BASE_GUIDES.map((guide) => ({
+  ...guide,
+  ...(REGIONAL_GUIDES[guide.id] || {}),
+}));
