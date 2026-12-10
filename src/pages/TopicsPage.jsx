@@ -28,7 +28,9 @@ export default function TopicsPage({ lang, copy }) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {TOPICS.map((topic) => {
-          const topicGuides = GUIDES.filter((g) => g.topicId === topic.id);
+          const topicGuides = GUIDES.filter(
+            (g) => g.topicId === topic.id && (topic.id !== 'whatsapp' || g.categoryId)
+          );
 
           return (
             <div
@@ -54,7 +56,7 @@ export default function TopicsPage({ lang, copy }) {
                 </div>
 
                 <div className="mt-4 space-y-2 border-t border-[#EFECE4] pt-4">
-                  {topicGuides.map((guide) => (
+                  {topicGuides.slice(0, 4).map((guide) => (
                     <Link
                       key={guide.id}
                       to={`/guide/${guide.id}`}

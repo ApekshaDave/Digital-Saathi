@@ -11,7 +11,9 @@ import {
   Lightbulb,
 } from 'lucide-react';
 import { TopicIcon } from '../components/Icons';
-import { TOPICS, GUIDES } from '../data/content';
+import GuideStep from '../components/GuideStep';
+import { getStepMedia } from '../data/stepMedia';
+import { TOPICS, GUIDES, WHATSAPP_CATEGORIES } from '../data/content';
 
 export default function GuideDetailPage({ lang, copy }) {
   const { guideId } = useParams();
@@ -50,10 +52,16 @@ export default function GuideDetailPage({ lang, copy }) {
   }
 
   const topic = TOPICS.find((t) => t.id === guide.topicId);
+  const category = guide.categoryId
+    ? WHATSAPP_CATEGORIES.find((c) => c.id === guide.categoryId)
+    : null;
+  const showAudioOption = guide.topicId !== 'whatsapp';
   const guideData = guide[lang];
-  const relatedGuides = GUIDES.filter(
-    (g) => g.topicId === guide.topicId && g.id !== guide.id
-  );
+  const relatedGuides = GUIDES.filter((g) => {
+    if (g.id === guide.id) return false;
+    if (guide.categoryId) return g.categoryId === guide.categoryId;
+    return g.topicId === guide.topicId;
+  });
 
   function toggleAudio() {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -111,6 +119,14 @@ export default function GuideDetailPage({ lang, copy }) {
             <span>/</span>
           </>
         )}
+        {category && (
+          <>
+            <span className="font-medium text-[#4A5E53]">
+              {category[lang].title}
+            </span>
+            <span>/</span>
+          </>
+        )}
         <span className="font-semibold text-[#143D29] truncate max-w-xs sm:max-w-md">
           {guideData.question}
         </span>
@@ -118,44 +134,46 @@ export default function GuideDetailPage({ lang, copy }) {
 
       {/* Main Guide Card */}
       <article className="bg-white border border-[#E5E2D8] rounded-3xl overflow-hidden shadow-xs">
-        <div className="px-6 sm:px-8 py-6 bg-[#EEF2E7] border-b border-[#DCE2D2] flex items-start gap-4">
+        <div className="px-5 sm:px-8 py-5 sm:py-6 bg-[#EEF2E7] border-b border-[#DCE2D2] flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-4">
           {topic && <TopicIcon name={topic.iconName} />}
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#143D29] leading-snug">
+            <h1 className="text-xl sm:text-3xl font-extrabold text-[#143D29] leading-snug">
               {guideData.question}
             </h1>
-            <p className="text-[15.5px] text-[#3E5346] mt-1.5 font-medium">
+            <p className="text-[14.5px] sm:text-[15.5px] text-[#3E5346] mt-1.5 font-medium">
               {guideData.summary}
             </p>
           </div>
         </div>
 
-        <div className="p-6 sm:p-8 space-y-6">
-          {/* Audio + Duration Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FAF9F5] p-4 rounded-2xl border border-[#E6E3DA]">
-            <button
-              type="button"
-              onClick={toggleAudio}
-              className={`px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer ${
-                isSpeaking
-                  ? 'bg-[#B42318] text-white'
-                  : 'bg-[#143D29] hover:bg-[#0F3120] text-white'
-              }`}
-            >
-              {isSpeaking ? (
-                <>
-                  <Square className="w-4 h-4 fill-current" />
-                  <span>{copy.modal.stopAudio}</span>
-                </>
-              ) : (
-                <>
-                  <Volume2 className="w-4 h-4" />
-                  <span>{copy.modal.listenAudio}</span>
-                </>
-              )}
-            </button>
+        <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
+          {/* Audio (non-WhatsApp guides only) + Duration Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FAF9F5] p-3.5 sm:p-4 rounded-2xl border border-[#E6E3DA]">
+            {showAudioOption && (
+              <button
+                type="button"
+                onClick={toggleAudio}
+                className={`w-full sm:w-auto px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                  isSpeaking
+                    ? 'bg-[#B42318] text-white'
+                    : 'bg-[#143D29] hover:bg-[#0F3120] text-white'
+                }`}
+              >
+                {isSpeaking ? (
+                  <>
+                    <Square className="w-4 h-4 fill-current" />
+                    <span>{copy.modal.stopAudio}</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-4 h-4" />
+                    <span>{copy.modal.listenAudio}</span>
+                  </>
+                )}
+              </button>
+            )}
 
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#475B50] bg-white border border-[#E2E0D6] px-3.5 py-1.5 rounded-full">
+            <span className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-[#475B50] bg-white border border-[#E2E0D6] px-3.5 py-1.5 rounded-full self-start sm:self-center">
               <PlayCircle className="w-4 h-4 text-[#143D29]" />
               {guide.duration} • {copy.modal.stepsLabel}
             </span>
@@ -163,19 +181,20 @@ export default function GuideDetailPage({ lang, copy }) {
 
           {/* Step-by-Step Cards */}
           <ol className="space-y-4">
-            {guideData.steps.map((step, index) => (
-              <li
-                key={index}
-                className="flex items-start gap-4 bg-[#FCFBF7] p-5 rounded-2xl border border-[#E5E2D8]"
-              >
-                <span className="w-9 h-9 rounded-full bg-[#143D29] text-white font-bold text-base flex items-center justify-center shrink-0 mt-0.5">
-                  {index + 1}
-                </span>
-                <p className="text-[17px] leading-relaxed text-[#1B3126] font-medium">
-                  {step}
-                </p>
-              </li>
-            ))}
+            {guideData.steps.map((step, index) => {
+              const media = getStepMedia(guide.id, index, step, lang);
+              return (
+                <GuideStep
+                  key={index}
+                  stepNumber={index + 1}
+                  heading={media.heading}
+                  description={step}
+                  imagePath={media.imagePath}
+                  imageAlt={media.imageAlt}
+                  note={media.note}
+                />
+              );
+            })}
           </ol>
 
           {/* Helpful Tip Box */}
@@ -187,40 +206,42 @@ export default function GuideDetailPage({ lang, copy }) {
           </div>
 
           {/* Actions Row */}
-          <div className="pt-4 border-t border-[#E6E3DA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pt-5 border-t border-[#E6E3DA] flex flex-col md:flex-row md:items-end justify-between gap-5">
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-[#F3F5EE] border border-[#CFCBC0] text-[#143D29] font-semibold text-sm cursor-pointer"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-[#F3F5EE] border border-[#CFCBC0] text-[#143D29] font-semibold text-sm cursor-pointer shrink-0"
             >
               <Share2 className="w-4 h-4" />
               <span>{copied ? copy.modal.copiedToast : copy.modal.shareFamily}</span>
             </button>
 
-            <div className="flex items-center gap-2.5 flex-wrap">
+            <div className="flex flex-col sm:items-start md:items-end gap-2">
               {helpfulState === 'yes' ? (
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#18603A]">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#18603A] py-2">
                   <CheckCircle2 className="w-5 h-5" />
                   {copy.modal.helpfulThanks}
                 </span>
               ) : (
                 <>
-                  <span className="text-sm font-medium text-[#56685D]">
+                  <span className="text-sm font-semibold text-[#56685D]">
                     {copy.modal.helpfulPrompt}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setHelpfulState('yes')}
-                    className="px-3.5 py-2 rounded-lg bg-[#E6EFE0] hover:bg-[#D7E6CE] text-[#143D29] text-sm font-bold cursor-pointer"
-                  >
-                    {copy.modal.helpfulYes}
-                  </button>
-                  <Link
-                    to="/family"
-                    className="px-3.5 py-2 rounded-lg bg-[#F3EFE6] hover:bg-[#EAE3D4] text-[#3B4B41] text-sm font-semibold"
-                  >
-                    {copy.modal.helpfulNeedFamily}
-                  </Link>
+                  <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      onClick={() => setHelpfulState('yes')}
+                      className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#E6EFE0] hover:bg-[#D7E6CE] text-[#143D29] text-sm font-bold cursor-pointer whitespace-nowrap"
+                    >
+                      {copy.modal.helpfulYes}
+                    </button>
+                    <Link
+                      to="/family"
+                      className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#F3EFE6] hover:bg-[#EAE3D4] text-[#3B4B41] text-sm font-semibold whitespace-nowrap"
+                    >
+                      {copy.modal.helpfulNeedFamily}
+                    </Link>
+                  </div>
                 </>
               )}
             </div>

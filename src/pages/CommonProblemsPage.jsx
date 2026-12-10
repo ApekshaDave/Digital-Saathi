@@ -1,32 +1,47 @@
-import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import { TopicIcon } from '../components/Icons';
 import { TOPICS, GUIDES } from '../data/content';
+import { searchGuides } from '../utils/searchGuides';
+
+const ALLOWED_TOPIC_IDS = ['whatsapp', 'social-media', 'tv-ott', 'mobile-settings'];
 
 export default function CommonProblemsPage({ lang, copy }) {
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') || '';
   const [selectedTopicId, setSelectedTopicId] = useState('all');
-  const [filterText, setFilterText] = useState('');
+  const [filterText, setFilterText] = useState(initialQuery);
+
+  const allowedTopics = useMemo(
+    () =>
+      ALLOWED_TOPIC_IDS.map((id) => TOPICS.find((t) => t.id === id)).filter(
+        Boolean
+      ),
+    []
+  );
+
+  const allowedGuides = useMemo(
+    () => GUIDES.filter((g) => ALLOWED_TOPIC_IDS.includes(g.topicId)),
+    []
+  );
+
+  useEffect(() => {
+    const qParam = searchParams.get('q');
+    if (qParam !== null) {
+      setFilterText(qParam);
+    }
+  }, [searchParams]);
 
   const filteredGuides = useMemo(() => {
-    const q = filterText.trim().toLowerCase();
-    return GUIDES.filter((guide) => {
-      if (selectedTopicId !== 'all' && guide.topicId !== selectedTopicId) {
-        return false;
-      }
-      if (!q) return true;
-      const haystack = [
-        guide.hinglish.question,
-        guide.hinglish.summary,
-        guide.en.question,
-        guide.en.summary,
-        ...guide.keywords,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [selectedTopicId, filterText]);
+    const topicScoped =
+      selectedTopicId === 'all'
+        ? allowedGuides
+        : allowedGuides.filter((guide) => guide.topicId === selectedTopicId);
+
+    if (!filterText.trim()) return topicScoped;
+    return searchGuides(topicScoped, filterText);
+  }, [allowedGuides, selectedTopicId, filterText]);
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
@@ -73,11 +88,11 @@ export default function CommonProblemsPage({ lang, copy }) {
       </div>
 
       {/* Topic Filter Pills */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible gap-2 pb-1 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
         <button
           type="button"
           onClick={() => setSelectedTopicId('all')}
-          className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors cursor-pointer ${
+          className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             selectedTopicId === 'all'
               ? 'bg-[#143D29] text-white border-[#143D29]'
               : 'bg-white text-[#314438] border-[#DCD9CE] hover:border-[#143D29]'
@@ -85,12 +100,12 @@ export default function CommonProblemsPage({ lang, copy }) {
         >
           {copy.pages.allFilter}
         </button>
-        {TOPICS.map((topic) => (
+        {allowedTopics.map((topic) => (
           <button
             key={topic.id}
             type="button"
             onClick={() => setSelectedTopicId(topic.id)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors cursor-pointer ${
+            className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               selectedTopicId === topic.id
                 ? 'bg-[#143D29] text-white border-[#143D29]'
                 : 'bg-white text-[#314438] border-[#DCD9CE] hover:border-[#143D29]'

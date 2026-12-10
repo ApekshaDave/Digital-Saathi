@@ -19,22 +19,3 @@ input:focus-visible {
   outline: 3px solid #2D6A4F;
   outline-offset: 2px;
 }
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.92);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.22);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.22);
-    opacity: 0;
-  }
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-}

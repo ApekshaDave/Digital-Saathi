@@ -1,19 +1,13 @@
 import React from 'react';
-import { Headphones, Search, Mic, ArrowRight, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Search, UserPlus } from 'lucide-react';
 import heroSeniorImg from '../assets/hero-senior.jpg';
 
 export default function HeroSection({
   copy,
-  lang,
-  searchQuery,
-  setSearchQuery,
-  searchResults,
-  onSelectGuide,
-  onOpenVoice,
-  topics,
-  onSelectTopic,
+  currentUser,
+  onGoToSearch,
 }) {
-  const showResultsDropdown = searchQuery.trim().length > 0;
 
   return (
     <section className="relative overflow-hidden bg-[#EFECE3]">
@@ -40,7 +34,7 @@ export default function HeroSection({
               'linear-gradient(180deg, rgba(239,236,227,0.2) 0%, rgba(239,236,227,0) 14%, rgba(247,245,238,0) 80%, #F7F5EE 100%)',
           }}
         />
-        {/* Subtle decorative voice/sparkle lines near phone */}
+        {/* Subtle decorative accent lines near phone */}
         <svg
           viewBox="0 0 60 60"
           className="absolute left-[38%] top-[34%] w-11 h-11 text-[#FFFDF7] drop-shadow-xs"
@@ -67,122 +61,49 @@ export default function HeroSection({
       {/* Centered content container aligned with rest of page */}
       <div className="max-w-[1200px] mx-auto relative z-10">
         {/* Hero Content */}
-        <div className="px-4 sm:px-6 lg:px-8 py-9 sm:py-11 lg:py-12 max-w-3xl">
-          {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E5ECD0] border border-[#D4DFB4] text-[#284326] text-[13.5px] font-semibold mb-4 shadow-2xs">
-            <Headphones className="w-4 h-4 text-[#1E442D]" strokeWidth={2.2} />
-            <span>{copy.hero.badge}</span>
-          </div>
-
+        <div className="px-4 sm:px-6 lg:px-8 py-8 sm:py-11 lg:py-12 md:max-w-[64%] lg:max-w-[66%] xl:max-w-3xl">
           {/* Headline */}
-          <h1 className="text-[30px] sm:text-[38px] lg:text-[42px] font-extrabold tracking-tight text-[#123724] leading-[1.15] mb-3.5">
+          <h1 className="text-[27px] sm:text-[36px] lg:text-[42px] font-extrabold tracking-tight text-[#123724] leading-[1.18] sm:leading-[1.15] mb-3 sm:mb-3.5">
             {copy.hero.titleLine1}
-            <br />
+            <span className="sm:hidden"> </span>
+            <br className="hidden sm:inline" />
             {copy.hero.titleLine2}
           </h1>
 
           {/* Subtitle */}
-          <p className="text-[16px] sm:text-[17px] text-[#354B3E] leading-relaxed max-w-[540px] mb-6 font-medium">
+          <p className="text-[15px] sm:text-[17px] text-[#354B3E] leading-relaxed max-w-[540px] mb-6 sm:mb-7 font-medium">
             {copy.hero.subtitle}
           </p>
 
-          {/* Search Bar + Voice Button */}
-          <div className="relative max-w-[710px]">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <div className="relative flex-1">
-                <Search className="w-5 h-5 text-[#5D7064] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={copy.hero.searchPlaceholder}
-                  aria-label={copy.hero.searchPlaceholder}
-                  className="w-full h-[52px] pl-11 pr-10 rounded-xl bg-white border border-[#CFCBC0] text-[15px] text-[#143D29] placeholder:text-[#748278] shadow-xs focus:border-[#143D29] focus:outline-none"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#66776D] hover:bg-[#F0EFE9] cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
+          {/* Hero Action Buttons: Khojein (go to search bar) + Sath Jude (only when logged out) */}
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-open-header-search="true"
+              onClick={onGoToSearch}
+              className="h-[48px] sm:h-[52px] px-6 rounded-xl bg-[#143D29] hover:bg-[#0F3120] text-white font-semibold text-[15px] sm:text-base inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
+            >
+              <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              <span>{copy.nav.searchButton}</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={onOpenVoice}
-                className="h-[52px] px-5 rounded-xl bg-[#143D29] hover:bg-[#0F3120] active:scale-[0.99] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2.5 shadow-sm transition-all shrink-0 cursor-pointer"
+            {!currentUser && (
+              <Link
+                to="/login"
+                className="h-[48px] sm:h-[52px] px-6 rounded-xl bg-white/95 hover:bg-white text-[#143D29] border-2 border-[#143D29] font-semibold text-[15px] sm:text-base inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
               >
-                <Mic className="w-5 h-5" />
-                <span>{copy.hero.voiceButton}</span>
-              </button>
-            </div>
-
-            {/* Live Search Results Dropdown */}
-            {showResultsDropdown && (
-              <div className="mt-2 bg-white rounded-2xl border border-[#DCD9CE] shadow-xl p-3 z-30">
-                {searchResults.length > 0 ? (
-                  <div className="space-y-1.5">
-                    {searchResults.map((guide) => (
-                      <button
-                        key={guide.id}
-                        type="button"
-                        onClick={() => {
-                          onSelectGuide(guide);
-                          setSearchQuery('');
-                        }}
-                        className="w-full flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-[#F1F5EC] text-left transition-colors cursor-pointer"
-                      >
-                        <div>
-                          <div className="font-semibold text-[#143D29] text-[15.5px]">
-                            {guide[lang].question}
-                          </div>
-                          <div className="text-sm text-[#586A5F]">
-                            {guide[lang].summary}
-                          </div>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#143D29] shrink-0" />
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="p-2">
-                    <div className="font-semibold text-[#143D29] text-sm mb-1">
-                      {copy.hero.noResultsTitle}
-                    </div>
-                    <p className="text-xs text-[#5E7065] mb-2.5">
-                      {copy.hero.noResultsDesc}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {topics.slice(0, 4).map((t) => (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => {
-                            setSearchQuery('');
-                            onSelectTopic(t);
-                          }}
-                          className="px-3 py-1.5 rounded-full bg-[#EEF3EA] hover:bg-[#DCE7D4] text-xs font-semibold text-[#143D29] cursor-pointer"
-                        >
-                          {t[lang].title}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+                <UserPlus className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                <span>{copy.nav.joinUs}</span>
+              </Link>
             )}
           </div>
 
           {/* Mobile photo card */}
-          <div className="mt-6 md:hidden rounded-2xl overflow-hidden border border-[#DCD9CE] shadow-xs max-h-56">
+          <div className="mt-5 md:hidden rounded-2xl overflow-hidden border border-[#DCD9CE] shadow-xs aspect-[16/9] max-h-64">
             <img
               src={heroSeniorImg}
               alt="Smiling senior woman using her smartphone comfortably at home"
-              className="w-full h-56 object-cover object-top"
+              className="w-full h-full object-cover object-[center_18%]"
             />
           </div>
         </div>

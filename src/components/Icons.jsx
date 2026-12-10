@@ -56,25 +56,64 @@ export function WhatsAppCircleIcon({ className = 'w-11 h-11' }) {
   );
 }
 
+const TOPIC_ICON_CONFIG = {
+  wifi: {
+    Icon: Wifi,
+    wrapperClass: 'bg-linear-to-br from-[#38BDF8] to-[#0284C7] shadow-xs',
+    iconClass: 'w-5 h-5 text-white',
+    strokeWidth: 2.3,
+  },
+  tv: {
+    Icon: Tv,
+    wrapperClass: 'bg-linear-to-br from-[#EF4444] to-[#B91C1C] shadow-xs',
+    iconClass: 'w-5 h-5 text-white',
+    strokeWidth: 2.2,
+  },
+  users: {
+    Icon: Users,
+    wrapperClass: 'bg-linear-to-br from-[#60A5FA] via-[#3B82F6] to-[#4F46E5] shadow-xs',
+    iconClass: 'w-5 h-5 text-white',
+    strokeWidth: 2.2,
+  },
+  smartphone: {
+    Icon: Smartphone,
+    wrapperClass: 'bg-linear-to-br from-[#FB923C] to-[#EA580C] shadow-xs',
+    iconClass: 'w-5 h-5 text-white',
+    strokeWidth: 2.2,
+  },
+  payment: {
+    Icon: CreditCard,
+    wrapperClass: 'bg-linear-to-br from-[#A855F7] to-[#7E22CE] shadow-xs',
+    iconClass: 'w-5 h-5 text-white',
+    strokeWidth: 2.2,
+  },
+  video: {
+    Icon: Video,
+    wrapperClass: 'bg-linear-to-br from-[#2DD4BF] to-[#0F766E] shadow-xs',
+    iconClass: 'w-5 h-5 text-white',
+    strokeWidth: 2.2,
+  },
+  shield: {
+    Icon: ShieldCheck,
+    wrapperClass: 'bg-linear-to-br from-[#10B981] to-[#047857] shadow-xs',
+    iconClass: 'w-5 h-5 text-white',
+    strokeWidth: 2.2,
+  },
+};
+
 export function TopicIcon({ name }) {
   if (name === 'whatsapp') {
     return <WhatsAppCircleIcon className="w-11 h-11" />;
   }
 
-  const iconProps = { className: 'w-5 h-5 text-[#143D29]', strokeWidth: 2 };
-
-  let IconComponent = Wifi;
-  if (name === 'wifi') IconComponent = Wifi;
-  else if (name === 'tv') IconComponent = Tv;
-  else if (name === 'smartphone') IconComponent = Smartphone;
-  else if (name === 'payment') IconComponent = CreditCard;
-  else if (name === 'video') IconComponent = Video;
-  else if (name === 'users') IconComponent = Users;
-  else if (name === 'shield') IconComponent = ShieldCheck;
+  const config = TOPIC_ICON_CONFIG[name] || TOPIC_ICON_CONFIG.wifi;
+  const { Icon, wrapperClass, iconClass, strokeWidth } = config;
 
   return (
-    <div className="w-11 h-11 rounded-full bg-[#EAF0E4] border border-[#DCE5D4] flex items-center justify-center shrink-0">
-      <IconComponent {...iconProps} />
+    <div
+      className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${wrapperClass}`}
+    >
+      <Icon className={iconClass} strokeWidth={strokeWidth} />
     </div>
   );
 }
