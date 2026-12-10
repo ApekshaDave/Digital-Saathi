@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation, useNavigate, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import FeedbackSection from './components/FeedbackSection';
 import HomePage from './pages/HomePage';
 import TopicsPage from './pages/TopicsPage';
 import TopicDetailPage from './pages/TopicDetailPage';
@@ -190,6 +191,10 @@ function AppShell({ lang, setLang, copy, currentUser, onAuthorized, onSignOut })
         </Routes>
       </main>
 
+      {(pathname === '/topics' || pathname === '/about') && (
+        <FeedbackSection copy={copy} />
+      )}
+
       <footer className="border-t border-[#E5E2D8] bg-[#F2EFE7] py-5">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-[#4F6257]">
           <div className="text-center md:text-left">
@@ -210,13 +215,6 @@ function AppShell({ lang, setLang, copy, currentUser, onAuthorized, onSignOut })
                   className="text-xs font-semibold text-[#143D29] hover:underline"
                 >
                   {copy.nav.feedbackLink}
-                </Link>
-
-                <Link
-                  to="/insights"
-                  className="text-xs font-semibold text-[#143D29] hover:underline"
-                >
-                  {copy.footer.insightsLink}
                 </Link>
 
                 <button

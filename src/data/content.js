@@ -253,21 +253,22 @@ export const UI_COPY = {
       errorDetails: 'Kripya Gender, Age Group aur Phone Type teeno chunein.',
     },
     feedbackSection: {
-      heading: 'Aapka Feedback — Website ko aur behtar banayein',
+      heading: 'Aapki Rai, Hamare Liye Zaroori Hai ❤️',
       subtitle:
-        'Kya aapko kuch mushkil laga ya koi naya topic chahiye? Yahan likhkar batayein.',
+        'Kya aapko kahin dikkat aayi? Ya koi aisa topic hai jis par aap madad chahte hain? Humein zaroor batayein. Aapka feedback Digital Saathi ko aur behtar banane mein hamari madad karega.',
       areas: ['Aasaan aur helpful', 'Aur naye topics chahiye', 'Bhasha aur simple ho', 'Koi dikkat aayi'],
       placeholder: 'Apna sujhav yahan likhein... (jaise: Bank app ya YouTube par bhi guide chahiye)',
       submit: 'Feedback Bhejein',
       thanksTitle: 'Bahut dhanyavaad!',
       thanksDesc: 'Aapka sujhav save ho gaya hai — isse Digital Saathi aur behtar banega.',
       sendAnother: 'Ek aur feedback likhein',
+      ctaButton: 'Feedback Dein',
     },
     feedbackPage: {
       badge: 'Aapka Sujhav, Humari Seekh',
-      heading: 'Apna Feedback aur Anubhav Share Karein',
+      heading: 'Aapki Rai, Hamare Liye Zaroori Hai ❤️',
       subtitle:
-        'Batayein ki aapko Digital Saathi par kya pasand aaya, kaunsi problem samajh aayi, ya hum aur kin topics ko add karein.',
+        'Kya aapko kahin dikkat aayi? Ya koi aisa topic hai jis par aap madad chahte hain? Humein zaroor batayein. Aapka feedback Digital Saathi ko aur behtar banane mein hamari madad karega.',
       yourDetailsLabel: 'Aapki Profile Details',
       areaLabel: '1. Aapka feedback kis baare mein hai?',
       topicLabel: '2. Yeh sujhav kis topic se juda hai?',
@@ -568,21 +569,22 @@ export const UI_COPY = {
       errorDetails: 'Please select your gender, age group, and phone type.',
     },
     feedbackSection: {
-      heading: 'Share Your Feedback — Help Us Improve',
+      heading: 'Your Opinion Matters to Us ❤️',
       subtitle:
-        'Tell us what worked well or what can be improved to make Digital Saathi an even better platform.',
+        'Did you face any difficulty? Or is there a topic you would like help with? Do let us know. Your feedback will help us make Digital Saathi even better.',
       areas: ['Easy & helpful', 'Need more topics', 'Simpler language', 'Found a problem'],
       placeholder: 'Write your suggestion here... (e.g., Please add guides for banking apps or YouTube)',
       submit: 'Submit Feedback',
       thanksTitle: 'Thank you so much!',
       thanksDesc: 'Your feedback has been saved and helps us make Digital Saathi better.',
       sendAnother: 'Share more feedback',
+      ctaButton: 'Share Feedback',
     },
     feedbackPage: {
       badge: 'Your Voice Shapes Digital Saathi',
-      heading: 'Share Detailed Feedback & Suggestions',
+      heading: 'Your Opinion Matters to Us ❤️',
       subtitle:
-        'Tell us what worked well, which guides helped you most, or what new topics and improvements you would like to see.',
+        'Did you face any difficulty? Or is there a topic you would like help with? Do let us know. Your feedback will help us make Digital Saathi even better.',
       yourDetailsLabel: 'Your Profile Details',
       areaLabel: '1. What is your feedback mainly about?',
       topicLabel: '2. Which topic does this relate to?',
