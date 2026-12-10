@@ -16,42 +16,58 @@ export default function HeroSection({
   const showResultsDropdown = searchQuery.trim().length > 0;
 
   return (
-    <section className="relative overflow-hidden bg-[#EFECE3] border-b border-[#E5E1D6]">
-      {/* Right-aligned senior photo with smooth left blend */}
-      <div className="max-w-[1200px] mx-auto relative">
-        {/* Background image container positioned on the right for desktop */}
-        <div className="hidden md:block absolute inset-y-0 right-0 w-[62%] pointer-events-none select-none overflow-hidden">
-          <img
-            src={heroSeniorImg}
-            alt="Smiling senior woman using her smartphone comfortably at home"
-            className="w-full h-full object-cover object-[center_20%] scale-105"
+    <section className="relative overflow-hidden bg-[#EFECE3]">
+      {/* Full-bleed right-side senior photo stretched cleanly to the right viewport edge */}
+      <div className="hidden md:block absolute inset-y-0 right-0 w-[64%] lg:w-[58%] xl:w-[55%] pointer-events-none select-none overflow-hidden">
+        <img
+          src={heroSeniorImg}
+          alt="Smiling senior woman using her smartphone comfortably at home"
+          className="w-full h-full object-cover object-[center_20%] scale-[1.03]"
+        />
+        {/* Smooth left-to-right gradient mask blending seamlessly into #EFECE3 with no hard vertical cut */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #EFECE3 0%, rgba(239,236,227,0.96) 16%, rgba(239,236,227,0.68) 34%, rgba(239,236,227,0.18) 56%, rgba(239,236,227,0) 76%)',
+          }}
+        />
+        {/* Soft top & bottom fade into the page background so there is no harsh straight line */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(239,236,227,0.2) 0%, rgba(239,236,227,0) 14%, rgba(247,245,238,0) 80%, #F7F5EE 100%)',
+          }}
+        />
+        {/* Subtle decorative voice/sparkle lines near phone */}
+        <svg
+          viewBox="0 0 60 60"
+          className="absolute left-[38%] top-[34%] w-11 h-11 text-[#FFFDF7] drop-shadow-xs"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M14 32L4 28M19 20L12 10M30 14L31 3"
+            stroke="currentColor"
+            strokeWidth="3.2"
+            strokeLinecap="round"
           />
-          {/* Left gradient mask to blend smoothly into the warm background */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg, #EFECE3 0%, rgba(239,236,227,0.92) 26%, rgba(239,236,227,0.35) 55%, rgba(239,236,227,0.05) 100%)',
-            }}
-          />
-          {/* Subtle decorative voice/sparkle lines near phone */}
-          <svg
-            viewBox="0 0 60 60"
-            className="absolute left-[43%] top-[34%] w-11 h-11 text-[#FFFDF7] drop-shadow-xs"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M14 32L4 28M19 20L12 10M30 14L31 3"
-              stroke="currentColor"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
+        </svg>
+      </div>
+      {/* Full-width bottom soft fade blending hero into main page background */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 z-20"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(247,245,238,0) 0%, #F7F5EE 100%)',
+        }}
+      />
 
+      {/* Centered content container aligned with rest of page */}
+      <div className="max-w-[1200px] mx-auto relative z-10">
         {/* Hero Content */}
-        <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-9 sm:py-11 lg:py-12 max-w-3xl">
+        <div className="px-4 sm:px-6 lg:px-8 py-9 sm:py-11 lg:py-12 max-w-3xl">
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E5ECD0] border border-[#D4DFB4] text-[#284326] text-[13.5px] font-semibold mb-4 shadow-2xs">
             <Headphones className="w-4 h-4 text-[#1E442D]" strokeWidth={2.2} />

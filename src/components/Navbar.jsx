@@ -1,22 +1,21 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { DigitalSaathiLogo, TopicIcon } from './Icons';
 
-export default function Navbar({
-  lang,
-  setLang,
-  copy,
-  topics,
-  activeNav,
-  onSelectHome,
-  onSelectTopic,
-  onSelectCommonProblems,
-  onOpenFamily,
-  onOpenAbout,
-}) {
+export default function Navbar({ lang, setLang, copy, topics }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const path = location.pathname;
+  const isHome = path === '/';
+  const isTopics = path.startsWith('/topics') || path.startsWith('/guide');
+  const isCommon = path.startsWith('/common-problems');
+  const isFamily = path.startsWith('/family');
+  const isAbout = path.startsWith('/about');
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -27,6 +26,11 @@ export default function Navbar({
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    setDropdownOpen(false);
+    setMobileMenuOpen(false);
+  }, [path]);
 
   const navLinkClass = (isActive) =>
     `relative py-2 text-[15px] font-medium transition-colors cursor-pointer ${
@@ -39,10 +43,9 @@ export default function Navbar({
     <header className="sticky top-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-b border-[#E7E4DA]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <button
-          type="button"
-          onClick={onSelectHome}
-          className="flex items-center gap-2.5 text-left cursor-pointer group"
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 text-left group"
         >
           <DigitalSaathiLogo className="w-10 h-10 transition-transform group-hover:scale-105" />
           <div className="leading-tight">
@@ -53,27 +56,23 @@ export default function Navbar({
               {copy.brandTagline}
             </div>
           </div>
-        </button>
+        </Link>
 
         {/* Desktop Nav Links */}
         <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
-          <button
-            type="button"
-            onClick={onSelectHome}
-            className={navLinkClass(activeNav === 'home')}
-          >
+          <Link to="/" className={navLinkClass(isHome)}>
             {copy.nav.home}
-            {activeNav === 'home' && (
+            {isHome && (
               <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#143D29] rounded-full" />
             )}
-          </button>
+          </Link>
 
           {/* Madad ke Topics dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setDropdownOpen((prev) => !prev)}
-              className={`${navLinkClass(activeNav === 'topics')} inline-flex items-center gap-1`}
+              className={`${navLinkClass(isTopics)} inline-flex items-center gap-1`}
               aria-expanded={dropdownOpen}
             >
               {copy.nav.topics}
@@ -82,17 +81,26 @@ export default function Navbar({
                   dropdownOpen ? 'rotate-180' : ''
                 }`}
               />
+              {isTopics && (
+                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#143D29] rounded-full" />
+              )}
             </button>
 
             {dropdownOpen && (
               <div className="absolute left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-[#E4E1D6] p-2 z-50">
+                <Link
+                  to="/topics"
+                  className="block px-3 py-2 mb-1 rounded-xl bg-[#F3F6EF] text-xs font-bold text-[#143D29] hover:bg-[#E7EFE0]"
+                >
+                  {copy.topicsSection.viewAll} →
+                </Link>
                 {topics.map((topic) => (
                   <button
                     key={topic.id}
                     type="button"
                     onClick={() => {
                       setDropdownOpen(false);
-                      onSelectTopic(topic);
+                      navigate(`/topics/${topic.id}`);
                     }}
                     className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#F3F6EF] text-left transition-colors cursor-pointer"
                   >
@@ -111,29 +119,26 @@ export default function Navbar({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={onSelectCommonProblems}
-            className={navLinkClass(activeNav === 'common')}
-          >
+          <Link to="/common-problems" className={navLinkClass(isCommon)}>
             {copy.nav.commonProblems}
-          </button>
+            {isCommon && (
+              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#143D29] rounded-full" />
+            )}
+          </Link>
 
-          <button
-            type="button"
-            onClick={onOpenFamily}
-            className={navLinkClass(activeNav === 'family')}
-          >
+          <Link to="/family" className={navLinkClass(isFamily)}>
             {copy.nav.forFamily}
-          </button>
+            {isFamily && (
+              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#143D29] rounded-full" />
+            )}
+          </Link>
 
-          <button
-            type="button"
-            onClick={onOpenAbout}
-            className={navLinkClass(activeNav === 'about')}
-          >
+          <Link to="/about" className={navLinkClass(isAbout)}>
             {copy.nav.about}
-          </button>
+            {isAbout && (
+              <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#143D29] rounded-full" />
+            )}
+          </Link>
         </nav>
 
         {/* Right Controls: Language Pill + Mobile Toggle */}
@@ -181,46 +186,36 @@ export default function Navbar({
       {/* Mobile Dropdown Navigation */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-[#E7E4DA] px-4 py-3 space-y-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onSelectHome();
-            }}
-            className="block w-full text-left px-3 py-2.5 rounded-xl font-semibold text-[#143D29] hover:bg-[#F3F6EF]"
+          <Link
+            to="/"
+            className="block px-3 py-2.5 rounded-xl font-semibold text-[#143D29] hover:bg-[#F3F6EF]"
           >
             {copy.nav.home}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onSelectCommonProblems();
-            }}
-            className="block w-full text-left px-3 py-2.5 rounded-xl font-medium text-[#314438] hover:bg-[#F3F6EF]"
+          </Link>
+          <Link
+            to="/topics"
+            className="block px-3 py-2.5 rounded-xl font-medium text-[#314438] hover:bg-[#F3F6EF]"
+          >
+            {copy.nav.topics}
+          </Link>
+          <Link
+            to="/common-problems"
+            className="block px-3 py-2.5 rounded-xl font-medium text-[#314438] hover:bg-[#F3F6EF]"
           >
             {copy.nav.commonProblems}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenFamily();
-            }}
-            className="block w-full text-left px-3 py-2.5 rounded-xl font-medium text-[#314438] hover:bg-[#F3F6EF]"
+          </Link>
+          <Link
+            to="/family"
+            className="block px-3 py-2.5 rounded-xl font-medium text-[#314438] hover:bg-[#F3F6EF]"
           >
             {copy.nav.forFamily}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenAbout();
-            }}
-            className="block w-full text-left px-3 py-2.5 rounded-xl font-medium text-[#314438] hover:bg-[#F3F6EF]"
+          </Link>
+          <Link
+            to="/about"
+            className="block px-3 py-2.5 rounded-xl font-medium text-[#314438] hover:bg-[#F3F6EF]"
           >
             {copy.nav.about}
-          </button>
+          </Link>
         </div>
       )}
     </header>
