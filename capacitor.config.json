@@ -1,0 +1,12 @@
+{
+  "appId": "com.digitalsaathi.app",
+  "appName": "Digital Saathi",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#F7F5EE",
+    "allowMixedContent": false
+  }
+}
